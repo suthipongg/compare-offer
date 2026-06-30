@@ -1,0 +1,138 @@
+# Thailand Personal Income Tax Configuration — Tax Year 2024 (BE 2567)
+# Source: Revenue Department of Thailand (กรมสรรพากร)
+# All monetary values in THB.
+
+tax_year: 2024
+country: TH
+currency: THB
+effective_date: "2024-01-01"
+
+# ── Progressive Tax Brackets ───────────────────────────────────────────────────
+brackets:
+  - min: 0
+    max: 150_000
+    rate: 0.00
+    description: "Exempt"
+  - min: 150_001
+    max: 300_000
+    rate: 0.05
+    description: "5%"
+  - min: 300_001
+    max: 500_000
+    rate: 0.10
+    description: "10%"
+  - min: 500_001
+    max: 750_000
+    rate: 0.15
+    description: "15%"
+  - min: 750_001
+    max: 1_000_000
+    rate: 0.20
+    description: "20%"
+  - min: 1_000_001
+    max: 2_000_000
+    rate: 0.25
+    description: "25%"
+  - min: 2_000_001
+    max: 5_000_000
+    rate: 0.30
+    description: "30%"
+  - min: 5_000_001
+    max: null   # unlimited
+    rate: 0.35
+    description: "35%"
+
+# ── Standard Deductions ────────────────────────────────────────────────────────
+deductions:
+
+  employment_expense:
+    rate: 0.50                  # 50% of assessable income
+    max_amount: 100_000         # capped at 100,000 THB
+    description: "Employment expense deduction (ค่าใช้จ่าย)"
+
+  personal_allowance:
+    amount: 60_000
+    description: "Personal allowance (ค่าลดหย่อนส่วนตัว)"
+
+  spouse_allowance:
+    amount: 60_000
+    description: "Spouse allowance (คู่สมรส, no income)"
+
+  child_allowance:
+    amount_per_child: 30_000
+    max_children: null          # no limit on number
+    description: "Child allowance (บุตร, 30,000/child)"
+
+  child_education_bonus:
+    amount_per_child: 2_000
+    description: "Additional 2,000 THB per child born from 2018 onward (studying)"
+
+  parent_allowance:
+    amount_per_parent: 30_000
+    max_parents: 4
+    description: "Parent care allowance (เลี้ยงดูบิดามารดา, 30,000/person, max 4)"
+
+  disabled_person_allowance:
+    amount_per_person: 60_000
+    description: "Disabled/incapacitated person allowance (60,000/person)"
+
+  provident_fund:
+    rate: null                  # actual contributed amount (as % of salary, user-defined)
+    max_rate: 0.15              # max 15% of income
+    max_amount: 500_000
+    description: "Provident Fund contribution (กองทุนสำรองเลี้ยงชีพ)"
+
+  ssf:
+    max_rate: 0.30              # max 30% of assessable income
+    max_amount: 200_000
+    description: "Super Saving Fund (กองทุน SSF)"
+
+  rmf:
+    max_rate: 0.30              # max 30% of assessable income
+    max_amount: 500_000
+    combined_limit_with_pvd_ssf_gpf: 500_000
+    description: "Retirement Mutual Fund (กองทุน RMF)"
+
+  government_pension_fund:
+    max_rate: 0.30
+    max_amount: 500_000
+    description: "Government Pension Fund (กบข.)"
+
+  life_insurance:
+    max_amount: 100_000
+    description: "Life insurance premium (เบี้ยประกันชีวิต)"
+
+  health_insurance:
+    max_amount: 25_000
+    description: "Health insurance premium (เบี้ยประกันสุขภาพ)"
+
+  parent_health_insurance:
+    max_amount: 15_000
+    description: "Parent health insurance premium"
+
+  social_security:
+    # Actual amount paid; capped annually by Social Security rules
+    # (computed by SocialSecurityEngine — not duplicated here)
+    description: "Social Security contribution (ประกันสังคม)"
+
+  mortgage_interest:
+    max_amount: 100_000
+    description: "Home mortgage interest (ดอกเบี้ยเงินกู้บ้าน)"
+
+  donation_general:
+    rate: 2.0                   # double the actual amount
+    max_rate_of_net_income: 0.10
+    description: "General donations (เงินบริจาค, 2x actual, max 10% of net)"
+
+  donation_education:
+    rate: 2.0
+    max_rate_of_net_income: 0.10
+    description: "Education donations (เงินบริจาคการศึกษา)"
+
+  donation_political:
+    max_amount: 10_000
+    description: "Political party donation (เงินบริจาคพรรคการเมือง)"
+
+  easy_e_receipt:
+    max_amount: 50_000
+    description: "Easy E-Receipt (1 Jan – 28 Feb 2024, สินค้าภาษีมูลค่าเพิ่ม)"

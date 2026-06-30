@@ -1,0 +1,173 @@
+[
+  {
+    "company": "TechStartup Co",
+    "position": "Senior Software Engineer",
+    "location": "Bangkok (Hybrid)",
+    "monthly_salary": 120000,
+    "tax_year": 2025,
+    "remote_policy": "hybrid",
+    "bonus": {
+      "guaranteed_months": 1,
+      "performance_min_months": 0,
+      "performance_max_months": 3,
+      "commission_annual": 0,
+      "signing_bonus": 0,
+      "retention_bonus": 0
+    },
+    "pvd": {
+      "enrolled": true,
+      "employee_rate": 0.05,
+      "employer_rate": 0.05
+    },
+    "social_security": {
+      "enrolled": true
+    },
+    "benefits": [
+      {
+        "name": "Meal Allowance",
+        "category": "food",
+        "monthly_value": 2000,
+        "taxable": false,
+        "description": "Daily meal vouchers"
+      },
+      {
+        "name": "Internet Allowance",
+        "category": "internet",
+        "monthly_value": 500,
+        "taxable": false
+      },
+      {
+        "name": "Learning Budget",
+        "category": "learning",
+        "monthly_value": 1667,
+        "taxable": false,
+        "description": "20,000 THB/year training budget"
+      },
+      {
+        "name": "Health Insurance",
+        "category": "health",
+        "monthly_value": 3000,
+        "taxable": false,
+        "description": "Group health insurance (employer-paid)"
+      }
+    ],
+    "leave": {
+      "annual_leave_days": 15,
+      "sick_leave_days": 30,
+      "personal_leave_days": 3
+    },
+    "notes": "Fast-growing startup, equity upside possible"
+  },
+  {
+    "company": "BigCorp Ltd",
+    "position": "Senior Software Engineer",
+    "location": "Bangkok (On-site)",
+    "monthly_salary": 135000,
+    "tax_year": 2025,
+    "remote_policy": "on_site",
+    "bonus": {
+      "guaranteed_months": 0,
+      "performance_min_months": 0,
+      "performance_max_months": 2,
+      "commission_annual": 0,
+      "signing_bonus": 100000,
+      "retention_bonus": 0
+    },
+    "pvd": {
+      "enrolled": true,
+      "employee_rate": 0.03,
+      "employer_rate": 0.10
+    },
+    "social_security": {
+      "enrolled": true
+    },
+    "benefits": [
+      {
+        "name": "Travel Allowance",
+        "category": "travel",
+        "monthly_value": 1500,
+        "taxable": false
+      },
+      {
+        "name": "Dental & Vision",
+        "category": "dental",
+        "monthly_value": 500,
+        "taxable": false
+      },
+      {
+        "name": "Signing Bonus",
+        "category": "signing_bonus",
+        "monthly_value": 0,
+        "taxable": true,
+        "annual_override": 100000,
+        "description": "One-time signing bonus (taxable)"
+      }
+    ],
+    "leave": {
+      "annual_leave_days": 10,
+      "sick_leave_days": 30,
+      "personal_leave_days": 0
+    },
+    "notes": "Stable company, strong brand, but lower leave"
+  },
+  {
+    "company": "Remote-First Agency",
+    "position": "Senior Software Engineer",
+    "location": "Remote (WFH)",
+    "monthly_salary": 110000,
+    "tax_year": 2025,
+    "remote_policy": "full_remote",
+    "bonus": {
+      "guaranteed_months": 2,
+      "performance_min_months": 0,
+      "performance_max_months": 1,
+      "commission_annual": 0
+    },
+    "pvd": {
+      "enrolled": false
+    },
+    "social_security": {
+      "enrolled": true
+    },
+    "benefits": [
+      {
+        "name": "Remote Work Stipend",
+        "category": "remote_work",
+        "monthly_value": 3000,
+        "taxable": false,
+        "description": "WFH electricity & desk setup"
+      },
+      {
+        "name": "Phone Allowance",
+        "category": "phone",
+        "monthly_value": 800,
+        "taxable": false
+      },
+      {
+        "name": "Gym Membership",
+        "category": "gym",
+        "monthly_value": 1500,
+        "taxable": false
+      },
+      {
+        "name": "Learning Budget",
+        "category": "learning",
+        "monthly_value": 2500,
+        "taxable": false,
+        "description": "30,000 THB/year self-directed learning"
+      },
+      {
+        "name": "Health Insurance",
+        "category": "health",
+        "monthly_value": 3500,
+        "taxable": false
+      }
+    ],
+    "leave": {
+      "annual_leave_days": 20,
+      "sick_leave_days": 30,
+      "personal_leave_days": 5
+    },
+    "notes": "Best work-life balance, full remote, generous leave"
+  }
+]

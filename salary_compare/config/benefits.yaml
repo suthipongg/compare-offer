@@ -1,0 +1,98 @@
+# Benefit Categories Configuration
+# All monetary values in THB.
+
+categories:
+  - id: travel
+    name: "Travel Allowance"
+    description: "Daily commute reimbursement"
+    taxable: false
+
+  - id: food
+    name: "Meal Allowance"
+    description: "Food subsidy or canteen credit"
+    taxable: false
+
+  - id: parking
+    name: "Parking"
+    description: "Company-paid parking"
+    taxable: false
+
+  - id: internet
+    name: "Internet Allowance"
+    description: "Home internet reimbursement"
+    taxable: false
+
+  - id: phone
+    name: "Phone Allowance"
+    description: "Mobile phone subsidy or company phone"
+    taxable: false
+
+  - id: fuel
+    name: "Fuel Allowance"
+    description: "Fuel card or reimbursement"
+    taxable: false
+
+  - id: learning
+    name: "Learning & Development Budget"
+    description: "Training, courses, books, conferences"
+    taxable: false
+
+  - id: gym
+    name: "Gym / Wellness Allowance"
+    description: "Gym membership or fitness subsidy"
+    taxable: false
+
+  - id: health
+    name: "Health Insurance"
+    description: "Employer-paid group health insurance"
+    taxable: false
+
+  - id: dental
+    name: "Dental Insurance"
+    description: "Dental coverage"
+    taxable: false
+
+  - id: vision
+    name: "Vision Insurance"
+    description: "Eyewear / vision coverage"
+    taxable: false
+
+  - id: life_insurance
+    name: "Life Insurance"
+    description: "Employer-paid life insurance premium"
+    taxable: false
+
+  - id: laptop
+    name: "Laptop / Equipment"
+    description: "Company-issued laptop or equipment allowance"
+    taxable: false
+
+  - id: remote_work
+    name: "Remote Work Allowance"
+    description: "Work-from-home stipend"
+    taxable: false
+
+  - id: hybrid
+    name: "Hybrid Work Policy"
+    description: "Hybrid arrangement value (commute savings)"
+    taxable: false
+
+  - id: stock_option
+    name: "Stock Options (ESOP/ESPP)"
+    description: "Employee stock option program"
+    taxable: true
+
+  - id: signing_bonus
+    name: "Signing Bonus"
+    description: "One-time sign-on bonus"
+    taxable: true
+
+  - id: retention_bonus
+    name: "Retention Bonus"
+    description: "Conditional retention payment"
+    taxable: true
+
+  - id: other
+    name: "Other Benefits"
+    description: "Miscellaneous benefit not covered above"
+    taxable: false
