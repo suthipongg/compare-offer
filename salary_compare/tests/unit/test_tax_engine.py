@@ -181,7 +181,7 @@ class TestDeductions:
 class TestSocialSecurity:
     """Test Social Security contribution calculation."""
 
-    def test_ss_capped_at_9000_per_year(
+    def test_ss_capped_at_10500_per_year(
         self, tax_engine_2025: TaxEngine, base_deduction: DeductionInput
     ) -> None:
         result = tax_engine_2025.calculate(
@@ -189,7 +189,7 @@ class TestSocialSecurity:
             base_deduction,
             SocialSecurityInput(enrolled=True),
         )
-        assert result.social_security_annual == Decimal("9000")
+        assert result.social_security_annual == Decimal("10500")
 
     def test_ss_zero_when_not_enrolled(
         self, tax_engine_2025: TaxEngine, base_deduction: DeductionInput

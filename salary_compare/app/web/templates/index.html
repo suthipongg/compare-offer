@@ -823,7 +823,7 @@ function addBenefit(offerId) {
     <select id="bcat-${bc}">${catOptions}</select>
     <div class="input-prefix" style="min-width:0">
       <span>฿</span>
-      <input type="number" id="bval-${bc}" placeholder="มูลค่าต่อเดือน ฿" min="0" />
+      <input type="number" id="bval-${bc}" placeholder="มูลค่าต่อปี ฿" min="0" />
     </div>
     <label class="benefit-taxable" style="margin:0">
       <input type="checkbox" id="btax-${bc}" style="width:auto" />
@@ -874,7 +874,8 @@ function buildPayload() {
         benefits.push({
           name,
           category: document.getElementById(`bcat-${bcid}`)?.value || 'other',
-          monthly_value: val,
+          monthly_value: val / 12,
+          annual_override: val,
           taxable: document.getElementById(`btax-${bcid}`)?.checked || false,
         });
       }

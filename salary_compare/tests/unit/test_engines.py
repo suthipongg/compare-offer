@@ -104,10 +104,10 @@ class TestCalculationEngine:
         result = engine.calculate(_offer(monthly_salary=150_000))
         assert result.net_annual < result.total_gross_income
 
-    def test_social_security_annual_max_9000(self) -> None:
+    def test_social_security_annual_max_10500(self) -> None:
         engine = _engine()
         result = engine.calculate(_offer(monthly_salary=200_000))
-        assert result.social_security_annual == Decimal("9000")
+        assert result.social_security_annual == Decimal("10500")
 
 
 class TestComparisonEngine:

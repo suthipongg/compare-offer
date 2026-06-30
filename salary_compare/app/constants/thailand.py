@@ -13,16 +13,16 @@ from decimal import Decimal
 
 # ── Social Security (ประกันสังคม) ─────────────────────────────────────────────
 
-#: Maximum monthly wage used for SS contribution base.
-SS_MAX_MONTHLY_WAGE: Decimal = Decimal("15000")
+#: Maximum monthly wage used for SS contribution base (updated to 17,500 THB).
+SS_MAX_MONTHLY_WAGE: Decimal = Decimal("17500")
 
 #: Employee contribution rate (5% of wage, capped at SS_MAX_MONTHLY_WAGE).
 SS_EMPLOYEE_RATE: Decimal = Decimal("0.05")
 
-#: Maximum monthly employee SS contribution = 15,000 × 5% = 750 THB.
+#: Maximum monthly employee SS contribution = 17,500 × 5% = 875 THB.
 SS_MAX_MONTHLY_CONTRIBUTION: Decimal = SS_MAX_MONTHLY_WAGE * SS_EMPLOYEE_RATE
 
-#: Maximum annual employee SS contribution = 750 × 12 = 9,000 THB.
+#: Maximum annual employee SS contribution = 875 × 12 = 10,500 THB.
 SS_MAX_ANNUAL_CONTRIBUTION: Decimal = SS_MAX_MONTHLY_CONTRIBUTION * Decimal(12)
 
 # ── Provident Fund (กองทุนสำรองเลี้ยงชีพ) ─────────────────────────────────────

@@ -64,14 +64,14 @@ class TestKnownTaxScenarios:
         gross = Decimal("600000")
         emp_exp = Decimal("100000")   # 50% capped
         personal = Decimal("60000")
-        ss = Decimal("9000")
-        net = gross - emp_exp - personal - ss  # 431,000
+        ss = Decimal("10500")
+        net = gross - emp_exp - personal - ss  # 429,500
 
         # Bracket tax:
         # 0-150k   0%  = 0
         # 150k-300k 5% = 7,500
-        # 300k-431k 10% = 13,100
-        expected_tax = Decimal("20600")
+        # 300k-429.5k 10% = 12,950
+        expected_tax = Decimal("20450")
 
         assert result.tax_result.net_taxable_income == net
         assert float(result.tax_result.total_tax) == pytest.approx(
@@ -89,8 +89,8 @@ class TestKnownTaxScenarios:
         gross = Decimal("1200000")
         emp_exp = Decimal("100000")
         personal = Decimal("60000")
-        ss = Decimal("9000")
-        net = gross - emp_exp - personal - ss  # 1,031,000
+        ss = Decimal("10500")
+        net = gross - emp_exp - personal - ss  # 1,029,500
 
         # Bracket tax:
         # 0-150k   0%  = 0
@@ -98,8 +98,8 @@ class TestKnownTaxScenarios:
         # 300k-500k 10% = 20,000
         # 500k-750k 15% = 37,500
         # 750k-1M  20% = 50,000
-        # 1M-1.031M 25% = 7,750
-        expected_tax = Decimal("122750")
+        # 1M-1.0295M 25% = 7,375
+        expected_tax = Decimal("122375")
 
         assert result.tax_result.net_taxable_income == net
         assert float(result.tax_result.total_tax) == pytest.approx(
