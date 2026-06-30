@@ -34,7 +34,7 @@ class ConsoleExporter:
 
     def export(
         self,
-        comparison: ComparisonResult,
+        comparison: ComparisonResult | None,
         config: ReportConfig,
         negotiation: NegotiationResult | None = None,
         advice: list[str] | None = None,
@@ -48,19 +48,20 @@ class ConsoleExporter:
             )
         )
 
-        self._render_comparison_table(comparison, config)
+        if comparison is not None:
+            self._render_comparison_table(comparison, config)
 
-        if config.show_tax_breakdown:
-            for ranked in comparison.ranked_offers:
-                self._render_tax_breakdown(ranked.result, config)
+            if config.show_tax_breakdown:
+                for ranked in comparison.ranked_offers:
+                    self._render_tax_breakdown(ranked.result, config)
 
-        if config.show_deduction_breakdown:
-            for ranked in comparison.ranked_offers:
-                self._render_deduction_breakdown(ranked.result, config)
+            if config.show_deduction_breakdown:
+                for ranked in comparison.ranked_offers:
+                    self._render_deduction_breakdown(ranked.result, config)
 
-        if config.show_benefit_breakdown:
-            for ranked in comparison.ranked_offers:
-                self._render_benefit_breakdown(ranked.result, config)
+            if config.show_benefit_breakdown:
+                for ranked in comparison.ranked_offers:
+                    self._render_benefit_breakdown(ranked.result, config)
 
         if advice:
             self._render_advice(advice)
