@@ -72,10 +72,13 @@ def _taxable_amount_in_bracket(net_income: Decimal, bracket: TaxBracket) -> Deci
     Returns:
         Amount (>= 0) subject to this bracket's marginal rate.
     """
-    if net_income <= bracket.min_income:
+    # Thai tax law range: min_income (e.g. 150,001) to max_income (e.g. 300,000).
+    # The taxable amount within this bracket subtracts the previous bracket max (150,000), i.e., min_income - 1.
+    lower_limit = bracket.min_income - Decimal("1") if bracket.min_income > Decimal("0") else Decimal("0")
+
+    if net_income <= lower_limit:
         return Decimal(0)
 
-    lower = bracket.min_income
     upper = bracket.max_income if bracket.max_income is not None else net_income
 
-    return min(net_income, upper) - lower
+    return min(net_income, upper) - lower_limit
