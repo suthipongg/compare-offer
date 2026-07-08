@@ -210,9 +210,9 @@ class OfferInput:
             raise ValueError("company name must not be empty")
         if not self.position.strip():
             raise ValueError("position must not be empty")
-        if self.monthly_salary <= Decimal(0):
+        if self.monthly_salary < Decimal(0):
             raise ValueError(
-                f"monthly_salary must be > 0, got {self.monthly_salary}"
+                f"monthly_salary must be >= 0, got {self.monthly_salary}"
             )
         if self.ot_monthly < Decimal(0):
             raise ValueError("ot_monthly must be >= 0")

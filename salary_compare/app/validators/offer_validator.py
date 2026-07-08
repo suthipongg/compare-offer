@@ -33,9 +33,9 @@ class OfferValidator:
             errors.append("company name must not be empty.")
         if not offer.position.strip():
             errors.append("position must not be empty.")
-        if offer.monthly_salary <= Decimal(0):
+        if offer.monthly_salary < Decimal(0):
             errors.append(
-                f"monthly_salary must be > 0, got {offer.monthly_salary}."
+                f"monthly_salary must be >= 0, got {offer.monthly_salary}."
             )
         if offer.tax_year not in cls.SUPPORTED_TAX_YEARS:
             errors.append(
